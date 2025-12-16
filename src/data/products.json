@@ -1,0 +1,60 @@
+[
+  {
+    "id": "repuestos-originales",
+    "title": "Repuestos Originales",
+    "items": [
+      "Filtros",
+      "Pastillas de Freno",
+      "Correas",
+      "Aceite Originales",
+      "Parachoques",
+      "Capot",
+      "Tapabarro",
+      "Puertas",
+      "Vidrios",
+      "Faroles"
+    ],
+    "image": "/images/repuestos-originales.jpg"
+  },
+  {
+    "id": "inyeccion-diesel",
+    "title": "Inyección y Filtración Diesel",
+    "items": [
+      "Inyectores",
+      "Bombas Inyectoras",
+      "Turbos",
+      "Kit Filtros Camionetas Multimarca",
+      "Filtros Combustibles",
+      "Filtro Decantador Full Manager"
+    ],
+    "image": "/images/inyeccion-diesel.jpg"
+  },
+  {
+    "id": "baterias",
+    "title": "Baterías (Americanas y Coreanas)",
+    "items": [
+      "Americanas (Chrysler, Jeep, Dodge, Ram, Mitsubishi)",
+      "Coreanas (SsangYong, Chery, Jac, Omoda)",
+      "Marcas Alta Gama",
+      "De Gel y Solares",
+      "Amperaje de 26 a 225"
+    ],
+    "image": "/images/baterias.jpg"
+  },
+  {
+    "id": "accesorios",
+    "title": "Accesorios (Autos y Camionetas)",
+    "items": [
+      "Lonas",
+      "Tapas Retráctiles",
+      "Barras Exteriores",
+      "Cúpulas",
+      "Pisaderas",
+      "Parrillas",
+      "Porta Equipaje",
+      "Kit Arrastre",
+      "Kit Mineros"
+    ],
+    "image": "/images/accesorios.jpg"
+  }
+]

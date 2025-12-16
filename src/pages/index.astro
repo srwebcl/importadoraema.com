@@ -1,0 +1,89 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import CategoryGrid from "../components/CategoryGrid.astro";
+import WhatsAppBtn from "../components/WhatsAppBtn.astro";
+import { SearchSection } from "../components/SearchSection";
+---
+
+<Layout
+	title="Importadora EMA | Repuestos Mitsubishi, SsangYong y Jeep en La Serena"
+>
+	<Navbar />
+
+	<main>
+		{/* Hero Section */}
+		<section class="relative bg-ema-blue pt-32 pb-48 px-4 overflow-hidden">
+			<div class="absolute inset-0 z-0">
+				<div
+					class="absolute inset-0 bg-gradient-to-b from-ema-blue/90 to-ema-blue/70 z-10"
+				>
+				</div>
+				<img
+					src="/images/Image_fx-2025-08-18T160219.317.png"
+					alt="Fondo Repuestos"
+					class="w-full h-full object-cover opacity-50"
+					onerror="this.style.display='none'"
+				/>
+				{/* Fallback pattern if image missing or logic above */}
+			</div>
+
+			<div class="relative z-10 container mx-auto text-center max-w-4xl">
+				<h1
+					class="text-4xl md:text-6xl font-black text-white mb-6 leading-tight tracking-tight"
+				>
+					Expertos en Repuestos: <br class="hidden md:block" />
+					<span class="text-ema-orange"
+						>Mitsubishi, SsangYong y Jeep</span
+					>
+					<br />
+					en la IV Región
+				</h1>
+				<p class="text-xl md:text-2xl text-gray-200 font-light mb-8">
+					Encuentra el repuesto exacto que necesitas. <br />
+					<span class="font-semibold text-white"
+						>Envíos rápidos a La Serena y Coquimbo.</span
+					>
+				</p>
+			</div>
+		</section>
+
+		{/* Search Section (Overlapping Hero) */}
+		<SearchSection client:visible />
+
+		{/* Categories */}
+		<CategoryGrid />
+
+		{/* Brand Strip (SEO) */}
+		<section class="py-12 bg-white border-y border-gray-100">
+			<div class="container mx-auto px-4">
+				<p
+					class="text-center text-gray-400 font-semibold mb-6 uppercase tracking-widest text-sm"
+				>
+					Marcas que atendemos
+				</p>
+				<div
+					class="flex flex-wrap justify-center gap-8 md:gap-16 opacity-60 grayscale hover:grayscale-0 transition-all duration-500"
+				>
+					{
+						/* Text-based logos for clean look if images aren't perfect, or could use images found */
+					}
+					<span class="text-2xl font-black text-gray-800"
+						>MITSUBISHI</span
+					>
+					<span class="text-2xl font-black text-gray-800"
+						>SSANGYONG</span
+					>
+					<span class="text-2xl font-black text-gray-800">JEEP</span>
+					<span class="text-2xl font-black text-gray-800">DODGE</span>
+					<span class="text-2xl font-black text-gray-800">RAM</span>
+					<span class="text-2xl font-black text-gray-800">CHERY</span>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<WhatsAppBtn />
+	<Footer />
+</Layout>

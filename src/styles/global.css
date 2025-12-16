@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ema-blue: #0F2C59;
+  --color-ema-dark: #1A1A1A;
+  --color-ema-gray: #F3F4F6;
+  --color-ema-red: #D21F3C;
+  --color-ema-orange: #FF6B00;
+}
