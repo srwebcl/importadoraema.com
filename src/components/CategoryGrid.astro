@@ -3,48 +3,49 @@ import products from "../data/products.json";
 import { ArrowRight } from "lucide-react";
 
 const gradients = [
-    "from-blue-900 to-blue-600",
-    "from-gray-900 to-gray-600",
-    "from-red-900 to-red-600",
-    "from-orange-900 to-orange-600",
+    "from-ema-red-dark to-ema-red",
+    "from-gray-900 to-gray-800",
+    "from-ema-red to-orange-600",
+    "from-gray-800 to-gray-600",
 ];
 ---
 
-<section id="categorias" class="py-20 bg-gray-50">
+<section id="categorias" class="py-20 bg-white">
     <div class="container mx-auto px-4">
-        <h2 class="text-3xl font-bold text-center text-ema-dark mb-4">
-            Nuestras Categorías
-        </h2>
-        <p class="text-center text-gray-500 mb-12 max-w-2xl mx-auto">
-            Encuentra todo lo que necesitas para tu vehículo. Importamos
-            repuestos originales y alternativos de la mejor calidad.
-        </p>
+        <div class="text-center mb-12">
+            <h2
+                class="text-4xl font-black text-ema-dark mb-4 uppercase tracking-tight"
+            >
+                Nuestras <span class="text-ema-red">Categorías</span>
+            </h2>
+            <div class="w-24 h-1 bg-ema-red mx-auto rounded-full"></div>
+        </div>
 
-        <div class="grid md:grid-cols-2 gap-6">
+        <div class="grid md:grid-cols-2 gap-8">
             {
                 products.map((category, index) => (
                     <a
-                        href={`?q=${category.title}`}
-                        class="group relative overflow-hidden rounded-2xl h-64 shadow-lg hover:shadow-2xl transition-all"
+                        href={`/categoria/${category.id}`}
+                        class="group relative overflow-hidden rounded-3xl h-72 shadow-xl hover:shadow-2xl transition-all border-4 border-transparent hover:border-ema-red/20"
                     >
                         <div
-                            class={`absolute inset-0 bg-gradient-to-br ${gradients[index % gradients.length]} opacity-90 group-hover:opacity-100 transition-opacity`}
+                            class={`absolute inset-0 bg-gradient-to-br ${gradients[index % gradients.length]} transition-opacity duration-500`}
                         />
 
-                        {/* Background Pattern/Image Overlay */}
-                        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]" />
+                        {/* Subtle Grid Pattern */}
+                        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:20px_20px]" />
 
-                        <div class="relative z-10 h-full flex flex-col justify-between p-8 text-white">
+                        <div class="relative z-10 h-full flex flex-col justify-between p-10 text-white">
                             <div>
-                                <h3 class="text-2xl font-bold mb-2">
+                                <h3 class="text-3xl font-black mb-3 text-shadow-sm">
                                     {category.title}
                                 </h3>
-                                <p class="text-white/80 text-sm line-clamp-2">
+                                <p class="text-white/90 text-sm font-medium line-clamp-2">
                                     {category.items.slice(0, 5).join(", ")}...
                                 </p>
                             </div>
-                            <div class="flex items-center gap-2 font-semibold group-hover:translate-x-2 transition-transform">
-                                Ver Productos <ArrowRight className="w-5 h-5" />
+                            <div class="flex items-center gap-3 font-bold bg-white/10 w-fit px-4 py-2 rounded-full backdrop-blur-sm group-hover:bg-white group-hover:text-ema-red transition-all">
+                                Ver Catálogo <ArrowRight className="w-5 h-5" />
                             </div>
                         </div>
                     </a>

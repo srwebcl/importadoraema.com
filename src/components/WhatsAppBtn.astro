@@ -2,27 +2,47 @@
 import { MessageCircle } from "lucide-react";
 ---
 
-<a
-    href="https://wa.me/56957191271"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="fixed bottom-6 right-6 z-50 bg-[#25D366] hover:bg-[#20bd5a] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform duration-300 flex items-center justify-center animate-bounce-slow"
-    aria-label="Contactar por WhatsApp"
->
-    <MessageCircle className="w-8 h-8 fill-current" />
-</a>
+<div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2 group">
+    {/* Chat Bubble - Appears on load with animation */}
+    <div
+        id="wa-bubble"
+        class="bg-white text-gray-800 px-4 py-3 rounded-2xl rounded-tr-none shadow-xl border border-gray-100 max-w-[250px] transform translate-y-4 opacity-0 transition-all duration-500 mb-2 relative"
+    >
+        <p class="text-sm font-medium">
+            Hola 👋 ¿Buscas un repuesto en específico? ¡Hablemos!
+        </p>
+        <div
+            class="absolute -bottom-2 right-4 w-4 h-4 bg-white transform rotate-45 border-r border-b border-gray-100"
+        >
+        </div>
+        {/* Close button for bubble */}
+        <button
+            onclick="document.getElementById('wa-bubble').style.display='none'"
+            class="absolute -top-2 -left-2 bg-gray-200 hover:bg-gray-300 text-gray-600 rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold leading-none"
+            >&times;</button
+        >
+    </div>
 
-<style>
-    .animate-bounce-slow {
-        animation: bounce 3s infinite;
-    }
-    @keyframes bounce {
-        0%,
-        100% {
-            transform: translateY(-5%);
+    <a
+        href="https://wa.me/56957191271"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="bg-[#25D366] hover:bg-[#20bd5a] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform duration-300 flex items-center justify-center relative overflow-hidden group-hover:shadow-[0_0_20px_rgba(37,211,102,0.5)]"
+        aria-label="Contactar por WhatsApp"
+    >
+        <span
+            class="absolute inset-0 bg-white/20 rounded-full animate-ping opacity-75"
+        ></span>
+        <MessageCircle className="w-8 h-8 fill-current relative z-10" />
+    </a>
+</div>
+
+<script>
+    // Show bubble after 3 seconds
+    setTimeout(() => {
+        const bubble = document.getElementById("wa-bubble");
+        if (bubble) {
+            bubble.classList.remove("translate-y-4", "opacity-0");
         }
-        50% {
-            transform: translateY(0);
-        }
-    }
-</style>
+    }, 3000);
+</script>

@@ -1,26 +1,44 @@
 ---
-import { Phone } from 'lucide-react';
+import { Phone } from "lucide-react";
 ---
 
-<header class="bg-ema-blue text-white shadow-lg sticky top-0 z-50">
+<header class="bg-ema-red text-white shadow-lg sticky top-0 z-50">
   <div class="container mx-auto px-4 py-3 flex justify-between items-center">
     <!-- Logo -->
-    <a href="/" class="text-2xl font-bold tracking-tighter flex items-center gap-2">
-      <span class="bg-white text-ema-blue px-2 py-1 rounded">EMA</span>
-      <span class="hidden sm:inline text-sm font-light">IMPORTADORA</span>
+    <a href="/" class="flex items-center gap-2">
+      <img
+        src="/images/logo/logo-importadora-ema.avif"
+        alt="Importadora EMA"
+        class="h-10 md:h-12"
+      />
     </a>
 
     <!-- Navigation -->
-    <nav class="hidden md:flex gap-6 text-sm font-medium">
-      <a href="#inicio" class="hover:text-ema-orange transition-colors">Inicio</a>
-      <a href="#categorias" class="hover:text-ema-orange transition-colors">Categorías</a>
-      <a href="#contacto" class="hover:text-ema-orange transition-colors">Contacto</a>
+    <nav class="hidden md:flex gap-6 text-sm font-bold tracking-wide">
+      <a
+        href="#inicio"
+        class="hover:text-gray-200 hover:underline decoration-2 underline-offset-4 transition-all"
+        >Inicio</a
+      >
+      <a
+        href="#categorias"
+        class="hover:text-gray-200 hover:underline decoration-2 underline-offset-4 transition-all"
+        >Categorías</a
+      >
+      <a
+        href="#contacto"
+        class="hover:text-gray-200 hover:underline decoration-2 underline-offset-4 transition-all"
+        >Contacto</a
+      >
     </nav>
 
     <!-- CTA -->
-    <a href="tel:+56957191271" class="bg-ema-red hover:bg-red-700 text-white px-4 py-2 rounded-full font-bold text-sm flex items-center gap-2 transition-transform hover:scale-105">
-      <Phone className="w-4 h-4" />
-      <span class="hidden sm:inline">Llamar Ahora</span>
+    <a
+      href="tel:+56957191271"
+      class="bg-white text-ema-red hover:bg-gray-100 px-5 py-2 rounded-full font-black text-sm flex items-center gap-2 transition-transform hover:scale-105 shadow-md"
+    >
+      <Phone className="w-4 h-4 fill-current" />
+      <span class="hidden sm:inline">LLAMAR AHORA</span>
     </a>
   </div>
 </header>
