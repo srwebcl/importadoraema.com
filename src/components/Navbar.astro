@@ -1,44 +1,147 @@
 ---
-import { Phone } from "lucide-react";
+import { Phone, Menu, X, Home, Grid, MessageCircle } from "lucide-react";
 ---
 
-<header class="bg-ema-red text-white shadow-lg sticky top-0 z-50">
-  <div class="container mx-auto px-4 py-3 flex justify-between items-center">
-    <!-- Logo -->
-    <a href="/" class="flex items-center gap-2">
-      <img
-        src="/images/logo/logo-importadora-ema.avif"
-        alt="Importadora EMA"
-        class="h-10 md:h-12"
-      />
-    </a>
+<header
+    class="bg-ema-red text-white shadow-xl absolute top-0 left-0 z-50 w-full text-left"
+>
+    <div class="container mx-auto px-4 lg:px-6">
+        <div class="flex justify-between items-center h-16 md:h-20">
+            {/* Logo Area */}
+            <a href="/" class="flex-shrink-0 flex items-center gap-2 group">
+                <img
+                    src="/images/logo/logo-importadora-ema.avif"
+                    alt="Importadora EMA"
+                    class="h-10 md:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                />
+            </a>
 
-    <!-- Navigation -->
-    <nav class="hidden md:flex gap-6 text-sm font-bold tracking-wide">
-      <a
-        href="#inicio"
-        class="hover:text-gray-200 hover:underline decoration-2 underline-offset-4 transition-all"
-        >Inicio</a
-      >
-      <a
-        href="#categorias"
-        class="hover:text-gray-200 hover:underline decoration-2 underline-offset-4 transition-all"
-        >Categorías</a
-      >
-      <a
-        href="#contacto"
-        class="hover:text-gray-200 hover:underline decoration-2 underline-offset-4 transition-all"
-        >Contacto</a
-      >
-    </nav>
+            {/* Desktop Navigation */}
+            <nav
+                class="hidden md:flex gap-8 text-sm font-bold tracking-wider uppercase items-center"
+            >
+                <a
+                    href="#inicio"
+                    class="hover:text-gray-200 transition-colors py-2 border-b-2 border-transparent hover:border-white"
+                    >Inicio</a
+                >
+                <a
+                    href="#categorias"
+                    class="hover:text-gray-200 transition-colors py-2 border-b-2 border-transparent hover:border-white"
+                    >Categorías</a
+                >
+                <a
+                    href="#contacto"
+                    class="hover:text-gray-200 transition-colors py-2 border-b-2 border-transparent hover:border-white"
+                    >Contacto</a
+                >
+            </nav>
 
-    <!-- CTA -->
-    <a
-      href="tel:+56957191271"
-      class="bg-white text-ema-red hover:bg-gray-100 px-5 py-2 rounded-full font-black text-sm flex items-center gap-2 transition-transform hover:scale-105 shadow-md"
+            {/* Desktop CTA */}
+            <div class="hidden md:flex items-center">
+                <a
+                    href="tel:+56957191271"
+                    class="bg-white text-ema-red hover:bg-gray-100 px-6 py-2.5 rounded-full font-black text-sm flex items-center gap-2 transition-all hover:scale-105 shadow-lg"
+                >
+                    <Phone className="w-4 h-4 fill-current" />
+                    <span>LLAMAR AHORA</span>
+                </a>
+            </div>
+
+            {/* Mobile Menu Button */}
+            <button
+                id="menu-toggle"
+                class="md:hidden text-white p-2 hover:bg-white/10 rounded-lg transition-colors focus:outline-none"
+                aria-label="Menu"
+            >
+                <Menu className="w-8 h-8" id="menu-icon-open" />
+                <X className="w-8 h-8 hidden" id="menu-icon-close" />
+            </button>
+        </div>
+    </div>
+
+    {/* Mobile Menu Dropdown */}
+    <div
+        id="mobile-menu"
+        class="hidden md:hidden absolute top-full left-0 right-0 bg-ema-red border-t border-white/10 shadow-2xl animate-in fade-in slide-in-from-top-4 duration-200 text-left"
     >
-      <Phone className="w-4 h-4 fill-current" />
-      <span class="hidden sm:inline">LLAMAR AHORA</span>
-    </a>
-  </div>
+        <div class="flex flex-col p-4 space-y-2">
+            <a
+                href="#inicio"
+                class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors font-bold text-lg mobile-link"
+            >
+                <Home className="w-5 h-5" /> Inicio
+            </a>
+            <a
+                href="#categorias"
+                class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors font-bold text-lg mobile-link"
+            >
+                <Grid className="w-5 h-5" /> Categorías
+            </a>
+            <a
+                href="#contacto"
+                class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors font-bold text-lg mobile-link"
+            >
+                <MessageCircle className="w-5 h-5" /> Contacto
+            </a>
+
+            <div class="pt-4 mt-2 border-t border-white/20">
+                <a
+                    href="tel:+56957191271"
+                    class="bg-white text-ema-red w-full py-4 rounded-xl font-black text-center flex justify-center items-center gap-2 shadow-md active:scale-95 transition-transform"
+                >
+                    <Phone className="w-5 h-5 fill-current" />
+                    LLAMAR AHORA
+                </a>
+            </div>
+        </div>
+    </div>
 </header>
+
+<script>
+    const menuToggle = document.getElementById("menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const openIcon = document.getElementById("menu-icon-open");
+    const closeIcon = document.getElementById("menu-icon-close");
+    const mobileLinks = document.querySelectorAll(".mobile-link");
+
+    function toggleMenu() {
+        const isHidden = mobileMenu?.classList.contains("hidden");
+
+        if (isHidden) {
+            mobileMenu?.classList.remove("hidden");
+            openIcon?.classList.add("hidden");
+            closeIcon?.classList.remove("hidden");
+        } else {
+            mobileMenu?.classList.add("hidden");
+            openIcon?.classList.remove("hidden");
+            closeIcon?.classList.add("hidden");
+        }
+    }
+
+    if (menuToggle) {
+        menuToggle.addEventListener("click", (e) => {
+            e.stopPropagation();
+            toggleMenu();
+        });
+    }
+
+    // Close when clicking a link
+    mobileLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+            toggleMenu(); // Close
+        });
+    });
+
+    // Close when clicking outside
+    document.addEventListener("click", (e) => {
+        if (
+            mobileMenu &&
+            !mobileMenu.classList.contains("hidden") &&
+            !menuToggle?.contains(e.target as Node) &&
+            !mobileMenu.contains(e.target as Node)
+        ) {
+            toggleMenu();
+        }
+    });
+</script>

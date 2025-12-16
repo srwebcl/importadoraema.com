@@ -23,7 +23,7 @@ const gradients = [
 
         <div class="grid md:grid-cols-2 gap-8">
             {
-                products.map((category, index) => (
+                products.categories.map((category, index) => (
                     <a
                         href={`/categoria/${category.id}`}
                         class="group relative overflow-hidden rounded-3xl h-72 shadow-xl hover:shadow-2xl transition-all border-4 border-transparent hover:border-ema-red/20"

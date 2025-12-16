@@ -8,7 +8,7 @@ import products from "../../data/products.json";
 import { ArrowLeft } from "lucide-react";
 
 export async function getStaticPaths() {
-    return products.map((category) => ({
+    return products.categories.map((category) => ({
         params: { id: category.id },
         props: { category },
     }));
