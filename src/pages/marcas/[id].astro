@@ -1,0 +1,471 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+import WhatsAppBtn from "../../components/WhatsAppBtn.astro";
+import { QuoteForm } from "../../components/QuoteForm";
+import marketData from "../../data/marketData.json";
+import {
+    CheckCircle2,
+    ShieldCheck,
+    MapPin,
+    Truck,
+    ArrowRight,
+} from "lucide-react";
+
+export async function getStaticPaths() {
+    return marketData.brands.map((brand) => ({
+        params: { id: brand.id },
+        props: { brand },
+    }));
+}
+
+const { brand } = Astro.props;
+
+const title = `Repuestos ${brand.name} en La Serena, Coquimbo y Copiapó | Originales y Alternativos`;
+const description = `Cotiza repuestos para ${brand.name} ${brand.models.slice(0, 3).join(", ")} y más. Stock inmediato o importación express. Despacho a toda la región de Coquimbo y Atacama.`;
+---
+
+<Layout title={title} description={description} image={brand.image}>
+    <Navbar />
+
+    <main>
+        {/* Strategic Hero Section */}
+        <section
+            class="relative bg-ema-dark h-[500px] flex items-center overflow-hidden"
+        >
+            {
+                /* Background Image: Prefer brand image as bg if suitable, else generic hero */
+            }
+            <div class="absolute inset-0 z-0">
+                <div
+                    class="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent z-10"
+                >
+                </div>
+                <img
+                    src={brand.heroImage || "/images/hero.png"}
+                    alt={`Fondo Taller ${brand.name}`}
+                    class="w-full h-full object-cover opacity-50 filter saturate-125"
+                />
+            </div>
+
+            <div class="container mx-auto px-4 relative z-20">
+                <div class="max-w-3xl">
+                    <div class="flex items-center gap-4 mb-6">
+                        {/* Brand Logo Container */}
+                        <div
+                            class="bg-white/10 backdrop-blur-md border border-white/20 p-3 rounded-xl w-20 h-20 flex items-center justify-center"
+                        >
+                            {
+                                brand.image ? (
+                                    <img
+                                        src={brand.image}
+                                        alt={`Logo ${brand.name}`}
+                                        class="w-full h-full object-contain filter brightness-0 invert"
+                                    />
+                                ) : (
+                                    <span class="text-3xl font-black text-white">
+                                        {brand.name[0]}
+                                    </span>
+                                )
+                            }
+                        </div>
+                        <div class="h-12 w-0.5 bg-ema-red"></div>
+                        <div
+                            class="text-gray-300 font-medium tracking-wide text-sm uppercase"
+                        >
+                            Distribuidor Autorizado <br /> Repuestos & Accesorios
+                        </div>
+                    </div>
+
+                    <h1
+                        class="text-4xl md:text-6xl font-black text-white leading-none mb-4 tracking-tight"
+                    >
+                        REPUESTOS ORIGINALES <br />
+                        <span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-ema-red to-red-500 uppercase"
+                            >{brand.name}</span
+                        >
+                    </h1>
+
+                    <p class="text-xl text-gray-300 mb-8 max-w-xl font-light">
+                        Stock disponible en <strong class="text-white"
+                            >La Serena, Coquimbo y Copiapó</strong
+                        >. Soluciones garantizadas para mantenimiento y
+                        reparación.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4">
+                        <a
+                            href="#cotizar-form"
+                            class="bg-ema-red text-white font-bold py-3 px-8 rounded-full shadow-lg shadow-red-900/50 hover:bg-red-600 transition-colors flex items-center gap-2"
+                        >
+                            Cotizar Ahora <Truck className="w-5 h-5" />
+                        </a>
+                        <a
+                            href="#modelos"
+                            class="bg-white/10 text-white border border-white/30 font-bold py-3 px-8 rounded-full hover:bg-white/20 transition-colors"
+                        >
+                            Ver Modelos
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            {/* Floating Stats or Badges */}
+            <div class="absolute bottom-0 right-0 p-8 hidden md:block">
+                <div class="flex gap-8">
+                    <div class="text-right">
+                        <p class="text-3xl font-black text-white">24h</p>
+                        <p
+                            class="text-xs text-gray-400 uppercase tracking-widest"
+                        >
+                            Respuesta
+                        </p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-3xl font-black text-white">100%</p>
+                        <p
+                            class="text-xs text-gray-400 uppercase tracking-widest"
+                        >
+                            Garantizado
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {/* Trust & Service Info Section - Immediate Value Prop */}
+        <section class="bg-gray-50 py-12 border-b border-gray-100">
+            <div class="container mx-auto px-4">
+                <div class="grid md:grid-cols-3 gap-8 text-center md:text-left">
+                    <div
+                        class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center md:items-start transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group"
+                    >
+                        <div
+                            class="bg-green-100 text-green-700 p-3 rounded-full mb-4 group-hover:bg-green-600 group-hover:text-white transition-colors"
+                        >
+                            <CheckCircle2 className="w-8 h-8" />
+                        </div>
+                        <h3 class="font-black text-xl text-gray-900 mb-2">
+                            Originales y Alternativos
+                        </h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            Garantizamos compatibilidad para tu {brand.name}.
+                            Opciones para todos los presupuestos.
+                        </p>
+                    </div>
+                    <div
+                        class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center md:items-start transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group"
+                    >
+                        <div
+                            class="bg-blue-100 text-blue-700 p-3 rounded-full mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors"
+                        >
+                            <Truck className="w-8 h-8" />
+                        </div>
+                        <h3 class="font-black text-xl text-gray-900 mb-2">
+                            Envíos a Todo Chile
+                        </h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            Despacho express a domicilio en La Serena y
+                            Coquimbo. Envíos rápidos a regiones.
+                        </p>
+                    </div>
+                    <div
+                        class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center md:items-start transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group"
+                    >
+                        <div
+                            class="bg-orange-100 text-orange-700 p-3 rounded-full mb-4 group-hover:bg-orange-600 group-hover:text-white transition-colors"
+                        >
+                            <MapPin className="w-8 h-8" />
+                        </div>
+                        <h3 class="font-black text-xl text-gray-900 mb-2">
+                            Importación Directa
+                        </h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            Si no lo tenemos, lo traemos de USA en 7-10 días
+                            hábiles. Gestión completa.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {/* SEO Categories List - Text Heavy for Google */}
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto">
+                    <div class="mb-10 text-center md:text-left">
+                        <h2 class="text-3xl font-black text-ema-dark mb-4">
+                            Repuestos Disponibles para {brand.name}
+                        </h2>
+                        <p class="text-gray-500 text-lg">
+                            Contamos con un amplio stock de repuestos de
+                            carrocería, motor, suspensión y accesorios. Cotiza
+                            exactamente lo que necesitas.
+                        </p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-x-12 gap-y-4">
+                        {
+                            marketData.categories.map((cat) => (
+                                <div class="flex items-start gap-3 border-b border-gray-50 pb-4 group hover:bg-gray-50/50 rounded-lg p-2 transition-colors">
+                                    <div class="mt-1 text-ema-red group-hover:scale-110 transition-transform">
+                                        <CheckCircle2 className="w-5 h-5" />
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-gray-900 text-lg group-hover:text-ema-red transition-colors">
+                                            {cat.title} para {brand.name}
+                                        </h3>
+                                        <p class="text-sm text-gray-500">
+                                            {cat.items.slice(0, 3).join(", ")},
+                                            y más...
+                                        </p>
+                                    </div>
+                                </div>
+                            ))
+                        }
+                    </div>
+
+                    <div class="mt-10 text-center">
+                        <a
+                            href="#cotizar-form"
+                            class="inline-flex items-center gap-2 text-ema-red font-bold hover:underline text-lg hover:scale-105 transition-transform"
+                        >
+                            Ver disponibilidad de mi repuesto <ArrowRight
+                                className="w-5 h-5"
+                            />
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {/* SEO Models List - Pro Design */}
+        <section
+            class="py-20 relative overflow-hidden bg-ema-dark"
+            id="modelos"
+        >
+            {/* Abstract Background Elements */}
+            <div class="absolute inset-0 opacity-10">
+                <div
+                    class="absolute top-0 left-0 w-96 h-96 bg-ema-red rounded-full blur-[100px]"
+                >
+                </div>
+                <div
+                    class="absolute bottom-0 right-0 w-96 h-96 bg-blue-600 rounded-full blur-[100px]"
+                >
+                </div>
+            </div>
+
+            <div class="container mx-auto px-4 relative z-10">
+                <div class="max-w-4xl mx-auto text-center">
+                    <span
+                        class="text-ema-red font-bold tracking-widest uppercase text-sm mb-2 block"
+                        >Compatibilidad Garantizada</span
+                    >
+                    <h2 class="text-3xl md:text-5xl font-black text-white mb-6">
+                        Modelos {brand.name}
+                    </h2>
+                    <p
+                        class="text-gray-300 mb-10 max-w-2xl mx-auto text-lg font-light"
+                    >
+                        Dominamos el catálogo de {brand.name}. Encuentra lo que
+                        buscas para estos modelos y muchos más.
+                    </p>
+
+                    <div class="flex flex-wrap justify-center gap-4">
+                        {
+                            brand.models.map((model) => (
+                                <span class="group cursor-default relative">
+                                    <div class="absolute -inset-0.5 bg-gradient-to-r from-ema-red to-orange-600 rounded-xl blur opacity-0 group-hover:opacity-75 transition duration-500" />
+                                    <span class="relative block bg-white/10 backdrop-blur-md text-white font-medium px-6 py-3 rounded-xl border border-white/10 hover:bg-white/20 transition-all shadow-lg text-lg">
+                                        Repuestos {model}
+                                    </span>
+                                </span>
+                            ))
+                        }
+                        <span
+                            class="inline-flex items-center justify-center bg-transparent border border-white/20 text-gray-400 font-medium px-6 py-3 rounded-xl border-dashed"
+                        >
+                            Y otros modelos...
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {/* Quote Form Section - 2 Column Layout */}
+        <section
+            class="py-16 bg-gradient-to-br from-gray-50 to-gray-100"
+            id="cotizar-form"
+        >
+            <div class="container mx-auto px-4 max-w-6xl">
+                <div class="grid lg:grid-cols-2 gap-12 items-start">
+                    {/* Left Column: How it Works (Brand Specific) */}
+                    <div class="space-y-8 pt-4">
+                        <div>
+                            <span
+                                class="text-ema-red font-bold tracking-widest uppercase text-sm mb-2 block"
+                                >Atención Especializada</span
+                            >
+                            <h2
+                                class="text-3xl md:text-5xl font-black text-ema-dark leading-tight mb-4"
+                            >
+                                Expertos en <span class="text-ema-red"
+                                    >{brand.name}</span
+                                >
+                            </h2>
+                            <p class="text-gray-600 text-lg">
+                                No te arriesgues con repuestos equivocados.
+                                Verificamos cada pieza con el catálogo oficial
+                                de {brand.name} usando tu VIN.
+                            </p>
+                        </div>
+
+                        <div class="space-y-6">
+                            {/* Step 1 */}
+                            <div
+                                class="flex gap-4 items-start bg-white p-6 rounded-2xl shadow-sm border border-gray-100"
+                            >
+                                <div
+                                    class="bg-blue-50 text-blue-600 p-3 rounded-full flex-shrink-0"
+                                >
+                                    <CheckCircle2 className="w-6 h-6" />
+                                </div>
+                                <div>
+                                    <h3
+                                        class="font-bold text-xl text-gray-800 mb-1"
+                                    >
+                                        1. Cotiza tu Repuesto
+                                    </h3>
+                                    <p
+                                        class="text-gray-500 text-sm leading-relaxed"
+                                    >
+                                        Completa el formulario o escríbenos por
+                                        WhatsApp. Necesitamos el VIN o placa
+                                        patente para asegurar compatibilidad
+                                        100%.
+                                    </p>
+                                </div>
+                            </div>
+
+                            {/* Step 2 */}
+                            <div
+                                class="flex gap-4 items-start bg-white p-6 rounded-2xl shadow-sm border border-gray-100"
+                            >
+                                <div
+                                    class="bg-orange-50 text-orange-600 p-3 rounded-full flex-shrink-0"
+                                >
+                                    <Truck className="w-6 h-6" />
+                                </div>
+                                <div>
+                                    <h3
+                                        class="font-bold text-xl text-gray-800 mb-1"
+                                    >
+                                        2. Confirmación Rápida
+                                    </h3>
+                                    <p
+                                        class="text-gray-500 text-sm leading-relaxed mb-2"
+                                    >
+                                        Te indicamos disponibilidad:
+                                    </p>
+                                    <ul class="space-y-2">
+                                        <li
+                                            class="flex items-center gap-2 text-sm font-medium text-gray-700"
+                                        >
+                                            <span
+                                                class="w-2 h-2 rounded-full bg-green-500"
+                                            ></span>
+                                            En Stock: Despacho en 24-48 hrs.
+                                        </li>
+                                        <li
+                                            class="flex items-center gap-2 text-sm font-medium text-gray-700"
+                                        >
+                                            <span
+                                                class="w-2 h-2 rounded-full bg-blue-500"
+                                            ></span>
+                                            Importación: 7 a 10 días hábiles desde
+                                            USA.
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            {/* Step 3 */}
+                            <div
+                                class="flex gap-4 items-start bg-white p-6 rounded-2xl shadow-sm border border-gray-100"
+                            >
+                                <div
+                                    class="bg-green-50 text-green-600 p-3 rounded-full flex-shrink-0"
+                                >
+                                    <Truck className="w-6 h-6" />
+                                </div>
+                                <div>
+                                    <h3
+                                        class="font-bold text-xl text-gray-800 mb-1"
+                                    >
+                                        3. Recepción en Domicilio
+                                    </h3>
+                                    <p
+                                        class="text-gray-500 text-sm leading-relaxed"
+                                    >
+                                        Entregamos a domicilio en <span
+                                            class="font-bold text-gray-700"
+                                            >La Serena y Coquimbo</span
+                                        >. Para otras regiones, enviamos por
+                                        Starken o Chilexpress por pagar.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            class="bg-ema-dark text-white p-6 rounded-2xl flex items-center justify-between"
+                        >
+                            <div>
+                                <p
+                                    class="text-sm text-gray-300 mb-1 uppercase font-bold tracking-wider"
+                                >
+                                    ¿Dudas rápidas?
+                                </p>
+                                <p class="font-bold text-lg">Hablemos ahora</p>
+                            </div>
+                            <a
+                                href="https://wa.me/56957191271"
+                                target="_blank"
+                                class="bg-ema-red hover:bg-white hover:text-ema-red transition-colors text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2"
+                            >
+                                <ArrowRight className="w-5 h-5" /> WhatsApp
+                            </a>
+                        </div>
+                    </div>
+
+                    {/* Right Column: Form */}
+                    <div
+                        class="bg-white p-8 rounded-3xl shadow-2xl border border-gray-100 relative"
+                    >
+                        <div
+                            class="absolute -top-4 -right-4 bg-ema-red text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg transform rotate-3"
+                        >
+                            COTIZACIÓN SIN COMPROMISO
+                        </div>
+                        <div class="text-center mb-8">
+                            <h2 class="text-3xl font-black text-ema-dark">
+                                Cotiza {brand.name}
+                            </h2>
+                            <p class="text-gray-500 mt-2">
+                                Usa el formulario para respuesta rápida por
+                                correo o el botón de WhatsApp.
+                            </p>
+                        </div>
+                        <QuoteForm client:visible defaultBrand={brand.name} />
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <WhatsAppBtn />
+    <Footer />
+</Layout>

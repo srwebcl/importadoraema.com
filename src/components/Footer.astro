@@ -1,86 +1,210 @@
 ---
-import { Phone, Mail, MapPin, Globe } from "lucide-react";
+import {
+    Phone,
+    Mail,
+    MessageCircle,
+    Laptop,
+    Truck,
+    CreditCard,
+} from "lucide-react";
+import marketData from "../data/marketData.json";
 ---
 
 <footer
-    class="bg-ema-red-dark text-white py-12 border-t border-red-800"
+    class="bg-ema-red text-white py-16 border-t-8 border-ema-dark"
     id="contacto"
 >
-    <div
-        class="container mx-auto px-4 grid md:grid-cols-3 gap-8 text-center md:text-left"
-    >
-        <!-- Brand -->
-        <div>
-            <h3 class="text-3xl font-black text-white mb-4">EMA</h3>
-            <p class="text-sm text-gray-100 font-medium leading-relaxed">
-                Expertos en repuestos para Mitsubishi, SsangYong, Jeep y más. <br
-                />
-                Envíos rápidos a La Serena, Coquimbo y toda la IV Región.
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+            {/* Column 1: Brands */}
+            <div>
+                <h4
+                    class="text-lg font-black text-white mb-6 uppercase tracking-wider border-b-2 border-white/20 pb-2 inline-block"
+                >
+                    Nuestras Marcas
+                </h4>
+                <ul class="space-y-2">
+                    {
+                        marketData.brands.map((brand) => (
+                            <li>
+                                <a
+                                    href={`/marcas/${brand.id}`}
+                                    class="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block text-sm font-medium"
+                                >
+                                    Repuestos {brand.name}
+                                </a>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </div>
+
+            {/* Column 2: Categories */}
+            <div>
+                <h4
+                    class="text-lg font-black text-white mb-6 uppercase tracking-wider border-b-2 border-white/20 pb-2 inline-block"
+                >
+                    Categorías Principales
+                </h4>
+                <ul class="space-y-2">
+                    {
+                        marketData.categories.slice(0, 8).map((cat) => (
+                            <li>
+                                <a
+                                    href={`#`}
+                                    class="text-white/80 hover:text-white hover:translate-x-1 transition-all inline-block text-sm font-medium"
+                                >
+                                    {cat.title}
+                                </a>
+                            </li>
+                        ))
+                    }
+                    <li>
+                        <a
+                            href="/#categorias"
+                            class="text-white font-black text-sm hover:underline mt-2 inline-block bg-white/20 px-2 py-1 rounded"
+                            >Ver Todo...</a
+                        >
+                    </li>
+                </ul>
+            </div>
+
+            {/* Column 3: Digital & Service Info */}
+            <div>
+                <h4
+                    class="text-lg font-black text-white mb-6 uppercase tracking-wider border-b-2 border-white/20 pb-2 inline-block"
+                >
+                    Servicio 100% Digital
+                </h4>
+                <div class="space-y-4">
+                    <div class="flex gap-3 items-start">
+                        <Laptop className="w-5 h-5 text-white mt-1 shrink-0" />
+                        <div>
+                            <p class="font-bold text-white">
+                                Sin Tienda Física
+                            </p>
+                            <p class="text-sm text-white/80">
+                                Atención exclusivamente online. Menores costos,
+                                mejores precios.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3 items-start">
+                        <Truck className="w-5 h-5 text-white mt-1 shrink-0" />
+                        <div>
+                            <p class="font-bold text-white">
+                                Despacho Garantizado
+                            </p>
+                            <p class="text-sm text-white/80">
+                                Envíos diarios a todo Chile. Entrega en La
+                                Serena y Coquimbo.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Column 4: Contact (Clean) */}
+            <div>
+                <h4
+                    class="text-lg font-black text-white mb-6 uppercase tracking-wider border-b-2 border-white/20 pb-2 inline-block"
+                >
+                    Contáctanos
+                </h4>
+                <ul class="space-y-4">
+                    <li>
+                        <a
+                            href="https://wa.me/56957191271"
+                            target="_blank"
+                            class="flex items-center gap-3 group"
+                        >
+                            <div
+                                class="bg-white text-ema-red p-2 rounded-full group-hover:scale-110 transition-transform shadow-lg"
+                            >
+                                <MessageCircle className="w-5 h-5" />
+                            </div>
+                            <div>
+                                <p class="text-xs text-white/80">
+                                    WhatsApp Ventas
+                                </p>
+                                <p
+                                    class="font-bold text-white group-hover:text-white/90 transition-colors"
+                                >
+                                    +56 9 5719 1271
+                                </p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a
+                            href="tel:+56957191271"
+                            class="flex items-center gap-3 group"
+                        >
+                            <div
+                                class="bg-white/10 p-2 rounded-full text-white group-hover:bg-white/20 transition-colors"
+                            >
+                                <Phone className="w-5 h-5" />
+                            </div>
+                            <div>
+                                <p class="text-xs text-white/80">Llamadas</p>
+                                <p
+                                    class="font-bold text-white transition-colors"
+                                >
+                                    +56 9 5719 1271
+                                </p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a
+                            href="mailto:hugo@importadoraema.com"
+                            class="flex items-center gap-3 group"
+                        >
+                            <div
+                                class="bg-white/10 p-2 rounded-full text-white group-hover:bg-white/20 transition-colors"
+                            >
+                                <Mail className="w-5 h-5" />
+                            </div>
+                            <div>
+                                <p class="text-xs text-white/80">
+                                    Correo Electrónico
+                                </p>
+                                <p
+                                    class="font-bold text-white transition-colors text-sm"
+                                >
+                                    hugo@importadoraema.com
+                                </p>
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div
+            class="border-t border-white/20 mt-16 pt-8 flex flex-col md:flex-row justify-between items-end gap-4"
+        >
+            <div class="flex flex-col items-start">
+                <div
+                    class="text-2xl font-black text-white tracking-tighter mb-1 uppercase"
+                >
+                    IMPORTADORA EMA
+                </div>
+                <p class="text-white/60 text-xs flex items-center gap-1">
+                    Desarrollado con ⚡ por <a
+                        href="#"
+                        class="text-white hover:text-white/80 font-bold transition-colors"
+                        >SRweb</a
+                    >
+                </p>
+            </div>
+
+            <p
+                class="text-white/80 text-sm font-medium text-right bg-black/10 px-4 py-2 rounded-lg"
+            >
+                &copy; {new Date().getFullYear()} Importadora EMA. 100% Online. Todos
+                los derechos reservados.
             </p>
         </div>
-
-        <!-- Contact Info -->
-        <div>
-            <h4
-                class="text-lg font-bold text-white mb-4 border-b border-white/20 pb-2 inline-block"
-            >
-                Contacto Directo
-            </h4>
-            <ul class="space-y-4 text-sm font-medium">
-                <li
-                    class="flex items-center justify-center md:justify-start gap-3"
-                >
-                    <div class="bg-white p-1.5 rounded-full text-ema-red">
-                        <Phone className="w-4 h-4" />
-                    </div>
-                    <a href="tel:+56957191271" class="hover:underline text-lg"
-                        >+56 9 5719 1271</a
-                    >
-                </li>
-                <li
-                    class="flex items-center justify-center md:justify-start gap-3"
-                >
-                    <span class="font-bold bg-white/10 px-2 py-1 rounded"
-                        >Encargado:</span
-                    > Hugo Arancibia
-                </li>
-                <li
-                    class="flex items-center justify-center md:justify-start gap-3"
-                >
-                    <div class="bg-white p-1.5 rounded-full text-ema-red">
-                        <Mail className="w-4 h-4" />
-                    </div>
-                    <a
-                        href="mailto:hugo@importadoraema.com"
-                        class="hover:underline">hugo@importadoraema.com</a
-                    >
-                </li>
-            </ul>
-        </div>
-
-        <!-- Quick Links -->
-        <div>
-            <h4
-                class="text-lg font-bold text-white mb-4 border-b border-white/20 pb-2 inline-block"
-            >
-                Ubicación
-            </h4>
-            <p class="text-sm text-gray-100 mb-6">
-                Atendemos principalmente online con despachos diarios.
-            </p>
-            <a
-                href="https://www.importadoraema.com"
-                class="bg-white text-ema-red font-bold py-2 px-6 rounded-lg hover:bg-gray-100 transition-colors inline-flex items-center gap-2"
-            >
-                <Globe className="w-4 h-4" />
-                Visitar Web
-            </a>
-        </div>
-    </div>
-
-    <div
-        class="text-center mt-12 pt-8 border-t border-white/10 text-xs text-white/60 font-medium"
-    >
-        &copy; {new Date().getFullYear()} Importadora EMA. Todos los derechos reservados.
     </div>
 </footer>

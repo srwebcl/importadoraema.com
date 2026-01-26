@@ -2,34 +2,25 @@
 import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
-import CategoryGrid from "../components/CategoryGrid.astro";
 import WhatsAppBtn from "../components/WhatsAppBtn.astro";
 import { SearchSection } from "../components/SearchSection";
 import { QuoteForm } from "../components/QuoteForm";
-import { ShieldCheck, Truck, Clock, CreditCard } from "lucide-react";
-
-const brands = [
-	{ name: "Mitsubishi", logo: "/images/marcas/mitsubishi.png" },
-	{ name: "SsangYong", logo: "/images/marcas/ssangyong.png" },
-	{ name: "Jeep", logo: "/images/marcas/JEEP2-LOGO.png" },
-	{ name: "Ram", logo: "/images/marcas/logo-ram_.png" },
-	{ name: "Fiat", logo: "/images/marcas/FIAT2-LOGO.png" },
-	{ name: "Ford", logo: "/images/marcas/FORD2-LOGO.png" },
-	{ name: "Kia", logo: "/images/marcas/KIA2-LOGO.png" },
-	{ name: "Nissan", logo: "/images/marcas/NISSAN2-LOGO-1.png" },
-	{ name: "Opel", logo: "/images/marcas/Opel_logo.png" },
-	{ name: "Peugeot", logo: "/images/marcas/PEUGEOT2-LOGO.png" },
-	{ name: "Subaru", logo: "/images/marcas/SUBARU2-LOGO.png" },
-	{ name: "BYD", logo: "/images/marcas/BYD_logo.png" },
-	{ name: "Maxus", logo: "/images/marcas/maxus.png" },
-	{ name: "Chery", logo: "/images/marcas/chery.png" },
-];
+import {
+	ShieldCheck,
+	Truck,
+	Clock,
+	CreditCard,
+	ArrowRight,
+	Search,
+	Phone,
+} from "lucide-react";
+import marketData from "../data/marketData.json";
 
 const backgroundImages = [
-	"/images/hero.png",
-	"/images/Image_fx-2025-08-18T160219.317.png",
-	"/images/Image_fx-2025-08-18T160255.884.png",
-	"/images/Image_fx-2025-08-18T155708.623.png",
+	"/images/categorias/Whisk_a0d696555aeff84a1f44e05cfd1c506edr.png",
+	"/images/categorias/Whisk_a21b286f974d54b91ac4a4a0918903e3dr.jpeg",
+	"/images/categorias/banner-mitsubishi.jpeg",
+	"/images/categorias/banner-jeep.jpeg",
 ];
 ---
 
@@ -38,7 +29,7 @@ const backgroundImages = [
 
 	<main class="overflow-x-hidden">
 		<section
-			class="relative bg-ema-dark pt-24 md:pt-32 pb-12 px-4 flex flex-col justify-start z-30"
+			class="relative bg-ema-dark px-4 flex flex-col justify-center items-center z-30 min-h-[85vh]"
 		>
 			{/* Background Slider */}
 			<div
@@ -54,7 +45,7 @@ const backgroundImages = [
 					backgroundImages.map((img, index) => (
 						<img
 							src={img}
-							class={`absolute inset-0 w-full h-full object-cover transition-all duration-2000 ease-in-out hero-slide ${index === 0 ? "opacity-60 scale-105" : "opacity-0 scale-100"}`}
+							class={`absolute inset-0 w-full h-full object-cover transition-all duration-[2000ms] ease-in-out hero-slide ${index === 0 ? "opacity-60 scale-105" : "opacity-0 scale-100"}`}
 							alt="Importadora EMA Fondo"
 						/>
 					))
@@ -68,51 +59,60 @@ const backgroundImages = [
 				<div
 					class="inline-flex items-center gap-2 bg-green-500/20 text-green-300 border border-green-500/80 px-3 py-1 rounded-full backdrop-blur-md shadow-[0_0_20px_rgba(34,197,94,0.4)] animate-pulse hover:scale-105 transition-transform cursor-default"
 				>
-					<span class="relative flex h-3 w-3">
-						<span
-							class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"
-						></span>
-						<span
-							class="relative inline-flex rounded-full h-3 w-3 bg-green-500"
-						></span>
-					</span>
 					<span
 						class="text-xs font-bold tracking-wider uppercase drop-shadow-md"
-						>🚀 Despacho a Domicilio</span
+						>🚀 Despacho a Domicilio en La Serena, Coquimbo y
+						Copiapó</span
 					>
 				</div>
 
-				{/* Main H1 - Split for impact */}
-				<h1 class="flex flex-col gap-1">
+				<h1 class="flex flex-col gap-1 items-center">
 					<span
 						class="text-3xl sm:text-5xl md:text-7xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-white via-gray-100 to-gray-400 drop-shadow-[0_4px_4px_rgba(0,0,0,0.8)]"
 					>
-						REPUESTOS ORIGINALES
+						REPUESTOS Y ACCESORIOS
 					</span>
 					<span
-						class="text-xl sm:text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-500 tracking-wide drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)] px-2"
+						class="text-xl sm:text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-500 tracking-wide drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)] px-2"
 					>
-						EN LA SERENA Y COQUIMBO
+						PARA CAMIONETAS Y AUTOMÓVILES
 					</span>
 				</h1>
 
 				<p
-					class="text-xl md:text-2xl text-gray-200 mb-8 max-w-2xl mx-auto"
+					class="text-xl md:text-2xl text-gray-200 mb-8 max-w-3xl mx-auto"
 				>
-					Especialistas en Mitsubishi, SsangYong, Jeep, Ram, Fiat,
-					Chery y más.
+					Especialistas en Mitsubishi, Chrysler, Jeep, Dodge, Ram,
+					SsangYong, Chery y más.
 					<br />
-					La solución más rápida y confiable para tu vehículo.
+					<span class="font-bold text-ema-red"
+						>Entrega Inmediata (Stock) o Importación en 7-10 días.</span
+					>
 				</p>
 
-				{/* Search Section - Now Embedded Inside Hero */}
-				<SearchSection client:load />
+				{/* Search Section Calls - Direct Buttons */}
+				<div
+					class="flex flex-wrap justify-center gap-4 mt-4 w-full max-w-2xl"
+				>
+					<a
+						href="#marcas"
+						class="bg-white text-ema-dark font-black px-8 py-4 rounded-full hover:scale-105 transition-transform flex items-center gap-2 shadow-xl"
+					>
+						Ver por Marca <ArrowRight className="w-5 h-5" />
+					</a>
+					<a
+						href="#cotizar-form"
+						class="bg-ema-red text-white font-black px-8 py-4 rounded-full hover:scale-105 transition-transform flex items-center gap-2 shadow-xl shadow-red-900/50"
+					>
+						Cotizar Repuesto <Truck className="w-5 h-5" />
+					</a>
+				</div>
 			</div>
 		</section>
 
 		{/* Brand Carousel (Infinite) */}
 		<div
-			class="w-full py-8 bg-ema-gray border-y border-gray-200 overflow-hidden relative z-20"
+			class="w-full py-8 bg-white border-y border-gray-200 overflow-hidden relative z-20"
 		>
 			<div class="container mx-auto px-4">
 				<p
@@ -121,49 +121,155 @@ const backgroundImages = [
 					Marcas que atendemos
 				</p>
 				<div
-					class="relative flex items-center gap-12 animate-infinite-scroll whitespace-nowrap"
+					class="relative flex items-center gap-12 animate-scroll whitespace-nowrap"
 					style="width: max-content;"
 				>
-					{/* Duplicate list for seamless loop */}
 					{
-						[...Array(2)].map(() => (
-							<>
-								<span class="text-3xl font-black text-gray-300 hover:text-ema-red transition-colors cursor-default">
-									MITSUBISHI
-								</span>
-								<span class="text-3xl font-black text-gray-300 hover:text-ema-red transition-colors cursor-default">
-									SSANGYONG
-								</span>
-								<span class="text-3xl font-black text-gray-300 hover:text-ema-red transition-colors cursor-default">
-									JEEP
-								</span>
-								<span class="text-3xl font-black text-gray-300 hover:text-ema-red transition-colors cursor-default">
-									RAM
-								</span>
-								<span class="text-3xl font-black text-gray-300 hover:text-ema-red transition-colors cursor-default">
-									DODGE
-								</span>
-								<span class="text-3xl font-black text-gray-300 hover:text-ema-red transition-colors cursor-default">
-									CHRYSLER
-								</span>
-								<span class="text-3xl font-black text-gray-300 hover:text-ema-red transition-colors cursor-default">
-									FIAT
-								</span>
-								<span class="text-3xl font-black text-gray-300 hover:text-ema-red transition-colors cursor-default">
-									CHERY
-								</span>
-								<span class="text-3xl font-black text-gray-300 hover:text-ema-red transition-colors cursor-default">
-									JMC
-								</span>
-								<span class="text-3xl font-black text-gray-300 hover:text-ema-red transition-colors cursor-default">
-									OMODA
-								</span>
-							</>
-						))
+						[...marketData.brands, ...marketData.brands].map(
+							(brand, i) => (
+								<a
+									href={`/marcas/${brand.id}`}
+									class="flex items-center justify-center mx-8 group"
+								>
+									{brand.image ? (
+										<img
+											src={brand.image}
+											alt={brand.name}
+											class="h-12 w-auto object-contain opacity-60 group-hover:opacity-100 transition-opacity duration-300 grayscale group-hover:grayscale-0"
+										/>
+									) : (
+										<span class="text-2xl font-black text-gray-400 group-hover:text-ema-red transition-colors uppercase">
+											{brand.name}
+										</span>
+									)}
+								</a>
+							),
+						)
 					}
 				</div>
 			</div>
 		</div>
+
+		{/* Categories Carousel (Dynamic) */}
+		<section id="categorias" class="py-20 bg-gray-50 overflow-hidden">
+			<div class="container mx-auto px-4 relative">
+				<div class="text-center mb-12">
+					<h2
+						class="text-4xl font-black text-ema-dark mb-4 uppercase tracking-tight"
+					>
+						¿Qué <span class="text-ema-red">Repuesto</span> Buscas?
+					</h2>
+					<div class="w-24 h-1 bg-ema-red mx-auto rounded-full"></div>
+				</div>
+
+				{/* Carousel wrapper */}
+				<div class="relative group/carousel">
+					{/* Prev Button */}
+					<button
+						id="cat-prev"
+						class="absolute left-0 top-1/2 -translate-y-1/2 -ml-2 lg:-ml-12 z-20 bg-white text-ema-dark p-3 rounded-full shadow-lg border border-gray-100 hover:bg-ema-red hover:text-white transition-all opacity-0 group-hover/carousel:opacity-100 hidden md:block"
+					>
+						<ArrowRight className="w-6 h-6 rotate-180" />
+					</button>
+
+					{/* Scroll Container */}
+					<div
+						id="cat-container"
+						class="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-8 hide-scrollbar px-4"
+					>
+						{
+							marketData.categories.map((cat, index) => (
+								<a
+									href={`/repuestos/${cat.id}`}
+									class="flex-shrink-0 w-[280px] md:w-[320px] snap-center group relative overflow-hidden rounded-3xl h-[400px] shadow-lg hover:shadow-2xl transition-all border border-gray-100 bg-white block"
+								>
+									{/* Image Area - 60% */}
+									<div class="h-[65%] w-full relative overflow-hidden">
+										<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10" />
+										<img
+											src={cat.image}
+											alt={cat.title}
+											class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+											loading="lazy"
+										/>
+										{/* Floating Icon or Badge if needed */}
+										<div class="absolute bottom-4 left-4 z-20 text-white">
+											<p class="text-xs font-bold bg-ema-red px-2 py-1 rounded inline-block mb-1">
+												Stock Disponible
+											</p>
+										</div>
+									</div>
+
+									{/* Content Area - 40% */}
+									<div class="h-[35%] p-6 flex flex-col justify-between bg-white relative z-20">
+										<div>
+											<h3 class="text-xl font-black text-ema-dark leading-tight mb-2 group-hover:text-ema-red transition-colors">
+												{cat.title}
+											</h3>
+											<p class="text-gray-500 text-sm line-clamp-2 leading-relaxed">
+												{cat.description}
+											</p>
+										</div>
+										<div class="flex items-center gap-2 text-sm font-bold text-ema-red mt-3">
+											Ver Catálogo{" "}
+											<ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+										</div>
+									</div>
+								</a>
+							))
+						}
+					</div>
+
+					{/* Next Button */}
+					<button
+						id="cat-next"
+						class="absolute right-0 top-1/2 -translate-y-1/2 -mr-2 lg:-mr-12 z-20 bg-white text-ema-dark p-3 rounded-full shadow-lg border border-gray-100 hover:bg-ema-red hover:text-white transition-all opacity-0 group-hover/carousel:opacity-100 hidden md:block"
+					>
+						<ArrowRight className="w-6 h-6" />
+					</button>
+				</div>
+			</div>
+		</section>
+
+		{/* Brands Grid (Static Links) */}
+		<section id="marcas" class="py-20 bg-white">
+			<div class="container mx-auto px-4">
+				<div class="text-center mb-12">
+					<h2
+						class="text-4xl font-black text-ema-dark mb-4 uppercase tracking-tight"
+					>
+						Por <span class="text-ema-red">Marcas</span>
+					</h2>
+					<p class="text-gray-500">
+						Selecciona tu marca para ver repuestos específicos.
+					</p>
+				</div>
+
+				<div
+					class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4"
+				>
+					{
+						marketData.brands.map((brand) => (
+							<a
+								href={`/marcas/${brand.id}`}
+								class="group bg-gray-50 p-6 rounded-xl flex flex-col items-center justify-center hover:bg-white hover:shadow-xl hover:-translate-y-1 transition-all border border-transparent hover:border-gray-100"
+							>
+								{brand.image && (
+									<img
+										src={brand.image}
+										alt={brand.name}
+										class="h-10 w-auto object-contain mb-3 grayscale group-hover:grayscale-0 transition-all opacity-70 group-hover:opacity-100"
+									/>
+								)}
+								<span class="font-bold text-gray-700 group-hover:text-ema-red">
+									{brand.name}
+								</span>
+							</a>
+						))
+					}
+				</div>
+			</div>
+		</section>
 
 		<script>
 			// Hero Slider Logic (Vanilla JS)
@@ -197,59 +303,20 @@ const backgroundImages = [
 				}, 5000);
 			}
 
-			// Global Scroll Animation Observer
-			const observerOptions = {
-				root: null,
-				rootMargin: "0px",
-				threshold: 0.1,
-			};
+			// Categories Carousel Logic
+			const catContainer = document.getElementById("cat-container");
+			const prevBtn = document.getElementById("cat-prev");
+			const nextBtn = document.getElementById("cat-next");
 
-			const observer = new IntersectionObserver((entries) => {
-				entries.forEach((entry) => {
-					if (entry.isIntersecting) {
-						entry.target.classList.add("animate-in-view");
-						observer.unobserve(entry.target); // Only animate once
-					}
+			if (catContainer && prevBtn && nextBtn) {
+				nextBtn.addEventListener("click", () => {
+					catContainer.scrollBy({ left: 340, behavior: "smooth" });
 				});
-			}, observerOptions);
-
-			document
-				.querySelectorAll("section, .product-card, .category-card")
-				.forEach((el) => {
-					el.classList.add(
-						"opacity-0",
-						"translate-y-8",
-						"transition-all",
-						"duration-700",
-						"ease-out",
-					); // Initial state
-					observer.observe(el);
+				prevBtn.addEventListener("click", () => {
+					catContainer.scrollBy({ left: -340, behavior: "smooth" });
 				});
-
-			// Add class to handle the animation state
-			// We'll inject style block for this or rely on adding 'opacity-100 translate-y-0'
-			document.addEventListener("DOMContentLoaded", () => {
-				const style = document.createElement("style");
-				style.innerHTML = `
-                .animate-in-view { opacity: 1 !important; transform: translateY(0) !important; }
-                .animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; opacity: 0; }
-                .delay-100 { animation-delay: 0.1s; }
-                .delay-200 { animation-delay: 0.2s; }
-                .delay-300 { animation-delay: 0.3s; }
-                @keyframes fadeInUp {
-                    from { opacity: 0; transform: translateY(20px); }
-                    to { opacity: 1; transform: translateY(0); }
-                }
-                @keyframes slow-zoom {
-                    from { transform: scale(1); }
-                    to { transform: scale(1.1); }
-                }
-             `;
-				document.head.appendChild(style);
-			});
+			}
 		</script>
-
-		{/* Brand Strip */}
 
 		<style>
 			@keyframes scroll {
@@ -263,111 +330,175 @@ const backgroundImages = [
 			.animate-scroll {
 				animation: scroll 30s linear infinite;
 			}
-			.mask-gradient {
-				mask-image: linear-gradient(
-					to right,
-					transparent,
-					black 10%,
-					black 90%,
-					transparent
-				);
-			}
 		</style>
 	</main>
-</Layout>
+	<div
+		id="cotizar-form"
+		class="bg-gradient-to-br from-gray-50 to-gray-100 py-20"
+	>
+		<div class="container mx-auto px-4 max-w-6xl">
+			<div class="grid lg:grid-cols-2 gap-12 items-start">
+				{/* Left Column: How it Works */}
+				<div class="space-y-8 pt-4">
+					<div>
+						<span
+							class="text-ema-red font-bold tracking-widest uppercase text-sm mb-2 block"
+							>¿Cómo funciona?</span
+						>
+						<h2
+							class="text-4xl md:text-5xl font-black text-ema-dark leading-tight mb-4"
+						>
+							Tu Repuesto Original, <span class="text-ema-red"
+								>Más Cerca Que Nunca.</span
+							>
+						</h2>
+						<p class="text-gray-600 text-lg">
+							Simplificamos la búsqueda de repuestos difíciles. Ya
+							sea que lo tengamos en bodega o lo traigamos de USA,
+							nos encargamos de todo.
+						</p>
+					</div>
 
-{/* Categories Grid */}
-<CategoryGrid />
+					<div class="space-y-6">
+						{/* Step 1 */}
+						<div
+							class="flex gap-4 items-start bg-white p-6 rounded-2xl shadow-sm border border-gray-100"
+						>
+							<div
+								class="bg-blue-50 text-blue-600 p-3 rounded-full flex-shrink-0"
+							>
+								<Search className="w-6 h-6" />
+							</div>
+							<div>
+								<h3
+									class="font-bold text-xl text-gray-800 mb-1"
+								>
+									1. Cotiza tu Repuesto
+								</h3>
+								<p
+									class="text-gray-500 text-sm leading-relaxed"
+								>
+									Completa el formulario o escríbenos por
+									WhatsApp. Necesitamos el VIN o placa patente
+									para asegurar compatibilidad 100%.
+								</p>
+							</div>
+						</div>
 
-{/* Trust & Features (Why Quote?) */}
-<section class="py-24 bg-gray-50 relative">
-	<div class="container mx-auto px-4">
-		<div class="grid md:grid-cols-4 gap-8 mb-20">
-			{/* Feature 1 */}
-			<div
-				class="bg-white p-8 rounded-2xl shadow-xl shadow-gray-200/50 hover:-translate-y-2 transition-transform duration-300 text-center"
-			>
-				<div
-					class="w-16 h-16 bg-red-50 text-ema-red rounded-full flex items-center justify-center mx-auto mb-6"
-				>
-					<ShieldCheck className="w-8 h-8" />
-				</div>
-				<h3 class="text-xl font-black text-gray-800 mb-2">
-					Garantía Total
-				</h3>
-				<p class="text-gray-500 text-sm">
-					Todos nuestros repuestos cuentan con garantía de
-					satisfacción y calidad.
-				</p>
-			</div>
-			{/* Feature 2 */}
-			<div
-				class="bg-white p-8 rounded-2xl shadow-xl shadow-gray-200/50 hover:-translate-y-2 transition-transform duration-300 text-center"
-			>
-				<div
-					class="w-16 h-16 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6"
-				>
-					<Truck className="w-8 h-8" />
-				</div>
-				<h3 class="text-xl font-black text-gray-800 mb-2">
-					Envío Rápido
-				</h3>
-				<p class="text-gray-500 text-sm">
-					Despachos prioritarios a La Serena y Coquimbo.
-				</p>
-			</div>
-			{/* Feature 3 */}
-			<div
-				class="bg-white p-8 rounded-2xl shadow-xl shadow-gray-200/50 hover:-translate-y-2 transition-transform duration-300 text-center"
-			>
-				<div
-					class="w-16 h-16 bg-green-50 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6"
-				>
-					<Clock className="w-8 h-8" />
-				</div>
-				<h3 class="text-xl font-black text-gray-800 mb-2">
-					Atención 24/7
-				</h3>
-				<p class="text-gray-500 text-sm">
-					Respondemos a tu cotización en menos de 24 horas.
-				</p>
-			</div>
-			{/* Feature 4 */}
-			<div
-				class="bg-white p-8 rounded-2xl shadow-xl shadow-gray-200/50 hover:-translate-y-2 transition-transform duration-300 text-center"
-			>
-				<div
-					class="w-16 h-16 bg-orange-50 text-orange-600 rounded-full flex items-center justify-center mx-auto mb-6"
-				>
-					<CreditCard className="w-8 h-8" />
-				</div>
-				<h3 class="text-xl font-black text-gray-800 mb-2">
-					Pago Seguro
-				</h3>
-				<p class="text-gray-500 text-sm">
-					Transbank, Webpay y Transferencia.
-				</p>
-			</div>
-		</div>
+						{/* Step 2 */}
+						<div
+							class="flex gap-4 items-start bg-white p-6 rounded-2xl shadow-sm border border-gray-100"
+						>
+							<div
+								class="bg-orange-50 text-orange-600 p-3 rounded-full flex-shrink-0"
+							>
+								<Clock className="w-6 h-6" />
+							</div>
+							<div>
+								<h3
+									class="font-bold text-xl text-gray-800 mb-1"
+								>
+									2. Confirmación Rápida
+								</h3>
+								<p
+									class="text-gray-500 text-sm leading-relaxed mb-2"
+								>
+									Te indicamos disponibilidad:
+								</p>
+								<ul class="space-y-2">
+									<li
+										class="flex items-center gap-2 text-sm font-medium text-gray-700"
+									>
+										<span
+											class="w-2 h-2 rounded-full bg-green-500"
+										></span>
+										En Stock: Despacho en 24-48 hrs.
+									</li>
+									<li
+										class="flex items-center gap-2 text-sm font-medium text-gray-700"
+									>
+										<span
+											class="w-2 h-2 rounded-full bg-blue-500"
+										></span>
+										Importación: 7 a 10 días hábiles desde USA.
+									</li>
+								</ul>
+							</div>
+						</div>
 
-		{/* QUOTE FORM SECTION */}
-		<div class="max-w-4xl mx-auto" id="cotizar-form">
-			<div class="text-center mb-10">
-				<h2
-					class="text-3xl md:text-5xl font-black text-gray-900 mb-4 tracking-tight"
-				>
-					¿No encontraste lo que buscabas?
-				</h2>
-				<p class="text-xl text-gray-500">
-					Déjanos los datos de tu vehículo y te contactamos en
-					minutos.
-				</p>
-			</div>
+						{/* Step 3 */}
+						<div
+							class="flex gap-4 items-start bg-white p-6 rounded-2xl shadow-sm border border-gray-100"
+						>
+							<div
+								class="bg-green-50 text-green-600 p-3 rounded-full flex-shrink-0"
+							>
+								<Truck className="w-6 h-6" />
+							</div>
+							<div>
+								<h3
+									class="font-bold text-xl text-gray-800 mb-1"
+								>
+									3. Recepción en Domicilio
+								</h3>
+								<p
+									class="text-gray-500 text-sm leading-relaxed"
+								>
+									Entregamos a domicilio en <span
+										class="font-bold text-gray-700"
+										>La Serena y Coquimbo</span
+									>. Para otras regiones, enviamos por Starken
+									o Chilexpress por pagar.
+								</p>
+							</div>
+						</div>
+					</div>
 
-			<QuoteForm client:visible />
+					<div
+						class="bg-ema-dark text-white p-6 rounded-2xl flex items-center justify-between"
+					>
+						<div>
+							<p
+								class="text-sm text-gray-300 mb-1 uppercase font-bold tracking-wider"
+							>
+								¿Dudas?
+							</p>
+							<p class="font-bold text-lg">
+								Hablamos directamente
+							</p>
+						</div>
+						<a
+							href="https://wa.me/56957191271"
+							target="_blank"
+							class="bg-ema-red hover:bg-white hover:text-ema-red transition-colors text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2"
+						>
+							<Phone className="w-5 h-5" /> WhatsApp
+						</a>
+					</div>
+				</div>
+
+				{/* Right Column: Form */}
+				<div
+					class="bg-white p-8 rounded-3xl shadow-2xl border border-gray-100 relative"
+				>
+					<div
+						class="absolute -top-4 -right-4 bg-ema-red text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg transform rotate-3"
+					>
+						COTIZACIÓN GRATUITA
+					</div>
+					<div class="text-center mb-8">
+						<h2 class="text-3xl font-black text-ema-dark">
+							Inicia tu Cotización
+						</h2>
+						<p class="text-gray-500 mt-2">
+							Ingresa los datos de tu vehículo y repuestos.
+						</p>
+					</div>
+					<QuoteForm client:visible />
+				</div>
+			</div>
 		</div>
 	</div>
-</section>
-
-<WhatsAppBtn />
-<Footer />
+	<WhatsAppBtn />
+	<Footer />
+</Layout>

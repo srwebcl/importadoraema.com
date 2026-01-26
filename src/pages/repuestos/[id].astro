@@ -1,0 +1,512 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+import WhatsAppBtn from "../../components/WhatsAppBtn.astro";
+import { QuoteForm } from "../../components/QuoteForm";
+import marketData from "../../data/marketData.json";
+import {
+    CheckCircle2,
+    ShieldCheck,
+    MapPin,
+    Truck,
+    Settings,
+    ArrowRight,
+} from "lucide-react";
+
+export async function getStaticPaths() {
+    return marketData.categories.map((category) => ({
+        params: { id: category.id },
+        props: { category },
+    }));
+}
+
+const { category } = Astro.props;
+
+// Calculate Compatible Brands Logic
+const allBrands = marketData.brands;
+let compatibleBrands = allBrands;
+
+// Group B: Diesel/Injection specific
+const dieselIds = [
+    "mitsubishi",
+    "ssangyong",
+    "jeep",
+    "chrysler",
+    "dodge",
+    "ram",
+    "fiat",
+    "chery",
+    "jmc",
+    "omoda",
+];
+
+// Group C: Batteries specific (American + Korean/Chinese, Exclude Fiat/JMC)
+const batteryIds = [
+    "chrysler",
+    "jeep",
+    "dodge",
+    "ram",
+    "mitsubishi",
+    "ssangyong",
+    "chery",
+    "omoda",
+];
+
+if (category.id === "inyeccion-diesel") {
+    compatibleBrands = allBrands.filter((b) => dieselIds.includes(b.id));
+} else if (category.id === "baterias") {
+    compatibleBrands = allBrands.filter((b) => batteryIds.includes(b.id));
+}
+
+const title = `${category.title} en La Serena y Copiapó | Importadora EMA`;
+const description = `Venta de ${category.title}: ${category.items.slice(0, 4).join(", ")}. Stock disponible y envíos a todo Chile. Cotiza online.`;
+---
+
+<Layout title={title} description={description} image={category.image}>
+    <Navbar />
+
+    <main>
+        {/* Strategic Hero Section */}
+        <section
+            class="relative bg-ema-dark h-[500px] flex items-center overflow-hidden"
+        >
+            {/* Background Image */}
+            {/* Background Image */}
+            <div class="absolute inset-0 z-0 bg-ema-dark">
+                <div
+                    class="absolute inset-0 bg-gradient-to-r from-black via-black/90 to-ema-red/30 z-10 mix-blend-multiply"
+                >
+                </div>
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10"
+                >
+                </div>
+                {/* Use category specific image or fallback */}
+                <img
+                    src={category.image || "/images/hero.png"}
+                    alt={`Fondo Taller ${category.title}`}
+                    class="absolute right-0 top-0 h-full w-full md:w-3/4 object-contain object-right opacity-60"
+                />
+            </div>
+
+            <div class="container mx-auto px-4 relative z-20">
+                <div class="max-w-3xl">
+                    <div class="flex items-center gap-4 mb-6">
+                        {/* Functional Icon Container */}
+                        <div
+                            class="bg-white/10 backdrop-blur-md border border-white/20 p-3 rounded-xl w-20 h-20 flex items-center justify-center text-white"
+                        >
+                            <Settings className="w-10 h-10" />
+                        </div>
+                        <div class="h-12 w-0.5 bg-ema-red"></div>
+                        <div
+                            class="text-gray-300 font-medium tracking-wide text-sm uppercase"
+                        >
+                            Catálogo Especializado <br /> Entrega Inmediata
+                        </div>
+                    </div>
+
+                    <h1
+                        class="text-4xl md:text-6xl font-black text-white leading-none mb-4 tracking-tight uppercase"
+                    >
+                        {category.title.split(" ")[0]}
+                        <br />
+                        <span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-ema-red to-red-500"
+                        >
+                            {category.title.split(" ").slice(1).join(" ")}
+                        </span>
+                    </h1>
+
+                    <p class="text-xl text-gray-300 mb-8 max-w-xl font-light">
+                        {category.description}
+                        <br />
+                        <strong class="text-white"
+                            >Despachos a todo Chile.</strong
+                        >
+                    </p>
+
+                    <div class="flex flex-wrap gap-4">
+                        <a
+                            href="#cotizar-form"
+                            class="bg-ema-red text-white font-bold py-3 px-8 rounded-full shadow-lg shadow-red-900/50 hover:bg-red-600 transition-colors flex items-center gap-2"
+                        >
+                            Cotizar {category.title}
+                            <Truck className="w-5 h-5" />
+                        </a>
+                        <a
+                            href="#productos"
+                            class="bg-white/10 text-white border border-white/30 font-bold py-3 px-8 rounded-full hover:bg-white/20 transition-colors"
+                        >
+                            Ver Productos
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {/* Brands Carousel (Infinite) - "Marcas Compatibles con Filtros" */}
+        <div
+            class="w-full py-6 bg-white border-b border-gray-200 overflow-hidden relative z-20"
+        >
+            <div class="container mx-auto px-4">
+                <p
+                    class="text-center text-gray-500 text-xs font-bold tracking-[0.2em] mb-4 uppercase"
+                >
+                    Marcas Compatibles con <span class="text-ema-red"
+                        >{category.title}</span
+                    >
+                </p>
+                <div
+                    class="relative flex items-center gap-12 animate-scroll whitespace-nowrap"
+                    style="width: max-content;"
+                >
+                    {
+                        [...compatibleBrands, ...compatibleBrands].map(
+                            (brand) => (
+                                <a
+                                    href={`/marcas/${brand.id}`}
+                                    class="flex items-center justify-center mx-8 group"
+                                >
+                                    {brand.image ? (
+                                        <img
+                                            src={brand.image}
+                                            alt={brand.name}
+                                            class="h-10 md:h-12 w-auto object-contain opacity-60 group-hover:opacity-100 transition-opacity duration-300 grayscale group-hover:grayscale-0"
+                                        />
+                                    ) : (
+                                        <span class="text-xl font-black text-gray-400 group-hover:text-ema-red transition-colors uppercase">
+                                            {brand.name}
+                                        </span>
+                                    )}
+                                </a>
+                            ),
+                        )
+                    }
+                </div>
+            </div>
+        </div>
+
+        {/* Trust & Service Info Section - Immediate Value Prop */}
+        <section class="bg-gray-50 py-12 border-b border-gray-100">
+            <div class="container mx-auto px-4">
+                <div class="grid md:grid-cols-3 gap-8 text-center md:text-left">
+                    <div
+                        class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center md:items-start transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group"
+                    >
+                        <div
+                            class="bg-green-100 text-green-700 p-3 rounded-full mb-4 group-hover:bg-green-600 group-hover:text-white transition-colors"
+                        >
+                            <CheckCircle2 className="w-8 h-8" />
+                        </div>
+                        <h3 class="font-black text-xl text-gray-900 mb-2">
+                            Calidad Garantizada
+                        </h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            Aseguramos la calidad de cada {
+                                category.title.toLowerCase()
+                            }. Originales y alternativos certificados.
+                        </p>
+                    </div>
+                    <div
+                        class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center md:items-start transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group"
+                    >
+                        <div
+                            class="bg-blue-100 text-blue-700 p-3 rounded-full mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors"
+                        >
+                            <Truck className="w-8 h-8" />
+                        </div>
+                        <h3 class="font-black text-xl text-gray-900 mb-2">
+                            Envíos a Todo Chile
+                        </h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            Despacho express a domicilio en La Serena y
+                            Coquimbo. Envíos rápidos a regiones.
+                        </p>
+                    </div>
+                    <div
+                        class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center md:items-start transition-all duration-300 hover:shadow-xl hover:-translate-y-1 group"
+                    >
+                        <div
+                            class="bg-orange-100 text-orange-700 p-3 rounded-full mb-4 group-hover:bg-orange-600 group-hover:text-white transition-colors"
+                        >
+                            <MapPin className="w-8 h-8" />
+                        </div>
+                        <h3 class="font-black text-xl text-gray-900 mb-2">
+                            Búsqueda y Gestión
+                        </h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            Si buscas un {category.title.toLowerCase()} específico
+                            y no está, lo gestionamos por ti.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {/* SEO Content Section - Direct & FAST */}
+        <section
+            class="py-20 bg-ema-dark relative overflow-hidden"
+            id="productos"
+        >
+            {/* Abstract Bloom */}
+            <div
+                class="absolute top-0 right-0 w-[500px] h-[500px] bg-ema-red/10 rounded-full blur-[120px] pointer-events-none"
+            >
+            </div>
+
+            <div class="container mx-auto px-4 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-12 items-start">
+                    {/* Column 1: Direct SEO Text */}
+                    <div class="text-left pt-4">
+                        <span
+                            class="text-ema-red font-bold tracking-widest uppercase text-sm mb-2 block"
+                        >
+                            Disponibilidad Inmediata
+                        </span>
+                        <h2
+                            class="text-3xl md:text-5xl font-black text-white mb-6 leading-tight"
+                        >
+                            Venta de <span
+                                class="text-transparent bg-clip-text bg-gradient-to-r from-ema-red to-red-500"
+                                >{category.title}</span
+                            ><br />
+                            en La Serena
+                        </h2>
+
+                        <div
+                            class="text-gray-300 text-lg mb-8 font-light leading-relaxed"
+                        >
+                            <p class="mb-4">
+                                Contamos con stock real de <strong
+                                    >{category.items.join(", ")}</strong
+                                >. Soluciones específicas para marcas como <strong
+                                    >{
+                                        compatibleBrands
+                                            .slice(0, 5)
+                                            .map((b) => b.name)
+                                            .join(", ")
+                                    }</strong
+                                >.
+                            </p>
+                            <p>
+                                Ubicados en <strong>La Serena</strong>,
+                                realizamos despachos diarios a <strong
+                                    >Coquimbo, Vallenar y Copiapó</strong
+                                >. Opciones <strong
+                                    >Originales y Alternativas</strong
+                                > certificadas.
+                            </p>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <a
+                                href="#cotizar-form"
+                                class="bg-ema-red text-white font-bold px-6 py-3 rounded-xl hover:bg-red-600 transition-colors flex items-center gap-2"
+                            >
+                                <Truck className="w-5 h-5" /> Cotizar Despacho
+                            </a>
+                        </div>
+                    </div>
+
+                    {/* Column 2: Specific List (Product + Brands) */}
+                    <div
+                        class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl overflow-hidden"
+                    >
+                        <div
+                            class="bg-black/20 px-6 py-4 border-b border-white/5 flex justify-between items-center"
+                        >
+                            <h3 class="font-bold text-white">
+                                Listado de Productos
+                            </h3>
+                            <span
+                                class="text-xs text-ema-red font-bold uppercase tracking-wider"
+                                >Actualizado Hoy</span
+                            >
+                        </div>
+
+                        <div class="divide-y divide-white/5">
+                            {
+                                category.items.map((item) => (
+                                    <div class="p-4 hover:bg-white/5 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                        <div class="flex items-center gap-3">
+                                            <div class="bg-ema-red/20 p-1.5 rounded-lg shrink-0">
+                                                <CheckCircle2 className="w-4 h-4 text-ema-red" />
+                                            </div>
+                                            <span class="text-white font-bold">
+                                                {item}
+                                            </span>
+                                        </div>
+                                        <div class="text-xs text-gray-400 font-medium text-right">
+                                            Compatible con{" "}
+                                            <span class="text-gray-300">
+                                                {compatibleBrands
+                                                    .slice(0, 3)
+                                                    .map((b) => b.name)
+                                                    .join(", ")}
+                                                ...
+                                            </span>
+                                        </div>
+                                    </div>
+                                ))
+                            }
+                        </div>
+
+                        <div class="bg-black/20 px-6 py-3 text-center">
+                            <p class="text-xs text-gray-500">
+                                ¿No ves tu repuesto? <a
+                                    href="#cotizar-form"
+                                    class="text-ema-red hover:underline"
+                                    >Consúltanos aquí</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {/* Quote Form Section - 2 Column Layout */}
+        <section
+            class="py-16 bg-gradient-to-br from-gray-50 to-gray-100"
+            id="cotizar-form"
+        >
+            <div class="container mx-auto px-4 max-w-6xl">
+                <div class="grid lg:grid-cols-2 gap-12 items-start">
+                    {/* Left Column: How it Works */}
+                    <div class="space-y-8 pt-4">
+                        <div>
+                            <span
+                                class="text-ema-red font-bold tracking-widest uppercase text-sm mb-2 block"
+                                >Asesoría Personalizada</span
+                            >
+                            <h2
+                                class="text-3xl md:text-5xl font-black text-ema-dark leading-tight mb-4"
+                            >
+                                Cotiza tus <span class="text-ema-red"
+                                    >{category.title}</span
+                                >
+                            </h2>
+                            <p class="text-gray-600 text-lg">
+                                Indícanos qué necesitas y validamos la
+                                compatibilidad con el VIN de tu vehículo.
+                            </p>
+                        </div>
+
+                        <div class="space-y-6">
+                            {/* Step 1 */}
+                            <div
+                                class="flex gap-4 items-start bg-white p-6 rounded-2xl shadow-sm border border-gray-100"
+                            >
+                                <div
+                                    class="bg-blue-50 text-blue-600 p-3 rounded-full flex-shrink-0"
+                                >
+                                    <CheckCircle2 className="w-6 h-6" />
+                                </div>
+                                <div>
+                                    <h3
+                                        class="font-bold text-xl text-gray-800 mb-1"
+                                    >
+                                        1. Envía tus Datos
+                                    </h3>
+                                    <p
+                                        class="text-gray-500 text-sm leading-relaxed"
+                                    >
+                                        Usa el formulario o WhatsApp. El VIN es
+                                        clave para no fallar en el repuesto.
+                                    </p>
+                                </div>
+                            </div>
+
+                            {/* Step 2 */}
+                            <div
+                                class="flex gap-4 items-start bg-white p-6 rounded-2xl shadow-sm border border-gray-100"
+                            >
+                                <div
+                                    class="bg-orange-50 text-orange-600 p-3 rounded-full flex-shrink-0"
+                                >
+                                    <Truck className="w-6 h-6" />
+                                </div>
+                                <div>
+                                    <h3
+                                        class="font-bold text-xl text-gray-800 mb-1"
+                                    >
+                                        2. Cotización y Envío
+                                    </h3>
+                                    <p
+                                        class="text-gray-500 text-sm leading-relaxed"
+                                    >
+                                        Te confirmamos stock y valor.
+                                        Despachamos en 24h si está disponible.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            class="bg-ema-dark text-white p-6 rounded-2xl flex items-center justify-between"
+                        >
+                            <div>
+                                <p
+                                    class="text-sm text-gray-300 mb-1 uppercase font-bold tracking-wider"
+                                >
+                                    ¿Prefieres hablar?
+                                </p>
+                                <p class="font-bold text-lg">
+                                    Atención Directa
+                                </p>
+                            </div>
+                            <a
+                                href="https://wa.me/56957191271"
+                                target="_blank"
+                                class="bg-ema-red hover:bg-white hover:text-ema-red transition-colors text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2"
+                            >
+                                <ArrowRight className="w-5 h-5" /> WhatsApp
+                            </a>
+                        </div>
+                    </div>
+
+                    {/* Right Column: Form */}
+                    <div
+                        class="bg-white p-8 rounded-3xl shadow-2xl border border-gray-100 relative"
+                    >
+                        <div
+                            class="absolute -top-4 -right-4 bg-ema-red text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg transform rotate-3"
+                        >
+                            ATENCIÓN RÁPIDA
+                        </div>
+                        <div class="text-center mb-8">
+                            <h2 class="text-3xl font-black text-ema-dark">
+                                Cotiza Aquí
+                            </h2>
+                            <p class="text-gray-500 mt-2">
+                                Respuesta por Correo o WhatsApp.
+                            </p>
+                        </div>
+                        <QuoteForm
+                            client:visible
+                            defaultParts={category.title}
+                        />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <WhatsAppBtn />
+        <Footer />
+    </main>
+</Layout>
+
+<style>
+    @keyframes scroll {
+        0% {
+            transform: translateX(0);
+        }
+        100% {
+            transform: translateX(-50%);
+        }
+    }
+    .animate-scroll {
+        animation: scroll 30s linear infinite;
+    }
+</style>

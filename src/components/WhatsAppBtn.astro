@@ -2,20 +2,21 @@
 import { MessageCircle } from "lucide-react";
 ---
 
-<div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2 group">
-    {/* Chat Bubble - Appears on load with animation */}
+<div
+    class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2 group font-sans"
+>
+    {/* Chat Bubble - Appears on load */}
     <div
         id="wa-bubble"
         class="bg-white text-gray-800 px-4 py-3 rounded-2xl rounded-tr-none shadow-xl border border-gray-100 max-w-[250px] transform translate-y-4 opacity-0 transition-all duration-500 mb-2 relative"
     >
         <p class="text-sm font-medium">
-            Hola 👋 ¿Buscas un repuesto en específico? ¡Hablemos!
+            Hola 👋 ¿Buscas un repuesto? ¡Cotiza rápido por aquí!
         </p>
         <div
             class="absolute -bottom-2 right-4 w-4 h-4 bg-white transform rotate-45 border-r border-b border-gray-100"
         >
         </div>
-        {/* Close button for bubble */}
         <button
             onclick="document.getElementById('wa-bubble').style.display='none'"
             class="absolute -top-2 -left-2 bg-gray-200 hover:bg-gray-300 text-gray-600 rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold leading-none"
@@ -23,26 +24,183 @@ import { MessageCircle } from "lucide-react";
         >
     </div>
 
-    <a
-        href="https://wa.me/56957191271"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="bg-[#25D366] hover:bg-[#20bd5a] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform duration-300 flex items-center justify-center relative overflow-hidden group-hover:shadow-[0_0_20px_rgba(37,211,102,0.5)]"
-        aria-label="Contactar por WhatsApp"
+    {/* Main Button Toggle */}
+    <button
+        id="wa-toggle-btn"
+        class="bg-[#25D366] hover:bg-[#20bd5a] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform duration-300 flex items-center justify-center relative overflow-hidden group-hover:shadow-[0_0_20px_rgba(37,211,102,0.5)] z-50"
+        aria-label="Abrir chat de WhatsApp"
     >
         <span
             class="absolute inset-0 bg-white/20 rounded-full animate-ping opacity-75"
         ></span>
         <MessageCircle className="w-8 h-8 fill-current relative z-10" />
-    </a>
+    </button>
+
+    {/* Modal Form (Hidden by default) */}
+    <div
+        id="wa-modal"
+        class="hidden fixed inset-0 z-[60] flex items-end sm:items-center justify-center sm:p-4 pb-20 sm:pb-4 pointer-events-none"
+    >
+        <div
+            class="absolute inset-0 bg-black/40 backdrop-blur-sm pointer-events-auto transition-opacity"
+            onclick="toggleWaModal()"
+        >
+        </div>
+
+        <div
+            class="bg-white w-full max-w-sm rounded-t-3xl sm:rounded-3xl shadow-2xl pointer-events-auto transform transition-transform duration-300 translate-y-full sm:translate-y-0 scale-95 opacity-0"
+            id="wa-modal-content"
+        >
+            <div
+                class="bg-[#075E54] p-4 text-white rounded-t-3xl flex items-center justify-between"
+            >
+                <div class="flex items-center gap-3">
+                    <div class="bg-white p-1.5 rounded-full">
+                        <MessageCircle
+                            className="w-5 h-5 text-[#075E54] fill-current"
+                        />
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg leading-none">
+                            Importadora EMA
+                        </h3>
+                        <p class="text-xs text-white/80">Responde en minutos</p>
+                    </div>
+                </div>
+                <button
+                    onclick="toggleWaModal()"
+                    class="text-white/80 hover:text-white"
+                >
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        ><line x1="18" y1="6" x2="6" y2="18"></line><line
+                            x1="6"
+                            y1="6"
+                            x2="18"
+                            y2="18"></line></svg
+                    >
+                </button>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <p class="text-sm text-gray-600 mb-2">
+                    Por favor dinos qué necesitas para preparar tu respuesta:
+                </p>
+
+                <div>
+                    <input
+                        type="text"
+                        id="wa-brand"
+                        placeholder="Marca y Modelo (Ej: Mitsubishi L200)"
+                        class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 text-sm focus:ring-2 focus:ring-[#25D366] outline-none"
+                    />
+                </div>
+
+                <div>
+                    <input
+                        type="text"
+                        id="wa-vin"
+                        placeholder="VIN / Chasis (Opcional)"
+                        class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 text-sm focus:ring-2 focus:ring-[#25D366] outline-none"
+                    />
+                </div>
+
+                <div>
+                    <textarea
+                        id="wa-message"
+                        rows="3"
+                        placeholder="¿Qué repuesto buscas?"
+                        class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 text-sm focus:ring-2 focus:ring-[#25D366] outline-none resize-none"
+                    ></textarea>
+                </div>
+
+                <button
+                    onclick="sendWaMessage()"
+                    class="w-full bg-[#25D366] hover:bg-[#1db851] text-white font-bold py-3 rounded-xl shadow-lg flex items-center justify-center gap-2 transition-colors"
+                >
+                    <MessageCircle className="w-5 h-5 fill-current" />
+                    Iniciar Chat en WhatsApp
+                </button>
+
+                <p class="text-[10px] text-center text-gray-400">
+                    Al hacer clic, serás redirigido a WhatsApp Web o App.
+                </p>
+            </div>
+        </div>
+    </div>
 </div>
 
-<script>
-    // Show bubble after 3 seconds
+<script is:inline>
+    // Bubble Animation
     setTimeout(() => {
         const bubble = document.getElementById("wa-bubble");
-        if (bubble) {
-            bubble.classList.remove("translate-y-4", "opacity-0");
-        }
+        if (bubble) bubble.classList.remove("translate-y-4", "opacity-0");
     }, 3000);
+
+    // Modal Logic
+    const modal = document.getElementById("wa-modal");
+    const modalContent = document.getElementById("wa-modal-content");
+    const toggleBtn = document.getElementById("wa-toggle-btn");
+
+    // Check if elements exist before adding listeners
+    if (toggleBtn && modal && modalContent) {
+        toggleBtn.addEventListener("click", toggleWaModal);
+    }
+
+    function toggleWaModal() {
+        if (!modal || !modalContent) return;
+
+        const isHidden = modal.classList.contains("hidden");
+
+        if (isHidden) {
+            modal.classList.remove("hidden");
+            // Small delay to allow display:block to apply before animating opacity
+            requestAnimationFrame(() => {
+                modalContent.classList.remove(
+                    "translate-y-full",
+                    "scale-95",
+                    "opacity-0",
+                );
+            });
+            document.getElementById("wa-bubble").style.display = "none"; // Hide bubble when open
+        } else {
+            modalContent.classList.add(
+                "translate-y-full",
+                "scale-95",
+                "opacity-0",
+            );
+            setTimeout(() => {
+                modal.classList.add("hidden");
+            }, 300);
+        }
+    }
+
+    function sendWaMessage() {
+        const brand = document.getElementById("wa-brand").value;
+        const vin = document.getElementById("wa-vin").value;
+        const msg = document.getElementById("wa-message").value;
+
+        if (!brand || !msg) {
+            alert("Por favor completa los campos para poder ayudarte mejor.");
+            return;
+        }
+
+        let fullMessage = `Hola Importadora EMA, necesito cotizar: \n\n🚗 *Vehículo:* ${brand}\n🔧 *Repuesto:* ${msg}`;
+        if (vin) {
+            fullMessage += `\n🔢 *VIN:* ${vin}`;
+        }
+
+        const url = `https://wa.me/56957191271?text=${encodeURIComponent(fullMessage)}`;
+
+        window.open(url, "_blank");
+        toggleWaModal();
+    }
 </script>
