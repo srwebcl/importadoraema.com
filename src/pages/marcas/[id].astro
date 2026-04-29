@@ -23,7 +23,7 @@ export async function getStaticPaths() {
 const { brand } = Astro.props;
 
 const title = `Repuestos ${brand.name} en La Serena, Coquimbo y Copiapó | Originales y Alternativos`;
-const description = `Cotiza repuestos para ${brand.name} ${brand.models.slice(0, 3).join(", ")} y más. Stock inmediato o importación express. Despacho a toda la región de Coquimbo y Atacama.`;
+const description = `Cotiza repuestos para ${brand.name} ${brand.models.slice(0, 3).join(", ")} y más. Entrega de 2 a 3 días o importación express. Despacho a toda la región de Coquimbo y Atacama.`;
 ---
 
 <Layout title={title} description={description} image={brand.image}>
@@ -74,7 +74,7 @@ const description = `Cotiza repuestos para ${brand.name} ${brand.models.slice(0,
                         <div
                             class="text-gray-300 font-medium tracking-wide text-sm uppercase"
                         >
-                            Distribuidor Autorizado <br /> Repuestos & Accesorios
+                            Importación directa de <br /> Repuestos & Accesorios
                         </div>
                     </div>
 
@@ -89,8 +89,8 @@ const description = `Cotiza repuestos para ${brand.name} ${brand.models.slice(0,
                     </h1>
 
                     <p class="text-xl text-gray-300 mb-8 max-w-xl font-light">
-                        Stock disponible en <strong class="text-white"
-                            >La Serena, Coquimbo y Copiapó</strong
+                        Entrega de 2 a 3 días en <strong class="text-white"
+                            >La Serena y Coquimbo</strong
                         >. Soluciones garantizadas para mantenimiento y
                         reparación.
                     </p>
@@ -164,11 +164,11 @@ const description = `Cotiza repuestos para ${brand.name} ${brand.models.slice(0,
                             <Truck className="w-8 h-8" />
                         </div>
                         <h3 class="font-black text-xl text-gray-900 mb-2">
-                            Envíos a Todo Chile
+                            Envíos a toda la 3 y 4 región
                         </h3>
                         <p class="text-gray-500 text-sm leading-relaxed">
                             Despacho express a domicilio en La Serena y
-                            Coquimbo. Envíos rápidos a regiones.
+                            Coquimbo. Envíos rápidos a 3 y 4 región.
                         </p>
                     </div>
                     <div
@@ -377,7 +377,7 @@ const description = `Cotiza repuestos para ${brand.name} ${brand.models.slice(0,
                                             <span
                                                 class="w-2 h-2 rounded-full bg-green-500"
                                             ></span>
-                                            En Stock: Despacho en 24-48 hrs.
+                                            Despacho de 2 a 3 días
                                         </li>
                                         <li
                                             class="flex items-center gap-2 text-sm font-medium text-gray-700"

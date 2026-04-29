@@ -105,7 +105,7 @@ export const SearchSection = () => {
         // Construct Messaging
         let status: 'success' | 'warning' | 'neutral' = 'neutral';
         let title = `Resultado para "${query}"`;
-        let message = "Consulta disponibilidad en bodega.";
+        let message = "Consulta entrega de 2 a 3 días o importación.";
 
         // Logic Tree
 
@@ -229,7 +229,7 @@ export const SearchSection = () => {
                             onClick={() => handleWhatsApp()}
                             className="bg-ema-red text-white px-8 py-4 rounded-xl font-bold hover:bg-red-800 transition-all hidden sm:flex items-center gap-2 shadow-lg hover:shadow-red-500/30 whitespace-nowrap"
                         >
-                            CONSULTAR STOCK
+                            CONSULTAR ENTREGA
                             <ArrowRight className="w-5 h-5" />
                         </button>
                     )}
